@@ -9,6 +9,7 @@ SCORE_COLS = [
     "charitable_giving",
     "population",
     "spanish_speaking_rate",
+    "lions_clubs",
 ]
 
 # Maps 2-digit state FIPS to postal abbreviation for Plotly state choropleth
@@ -66,6 +67,7 @@ def compute_score(df, weights):
         "charitable_giving":     weights.get("giving", 0),
         "population":            weights.get("pop", 0),
         "spanish_speaking_rate": weights.get("spanish", 0),
+        "lions_clubs":           weights.get("lions", 0),
     }
     
     df["score"] = sum(

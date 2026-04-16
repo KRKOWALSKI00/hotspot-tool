@@ -57,3 +57,12 @@ def process_data(df, csv_path="charitable giving 2022.csv"):
         df[col] = df[col].clip(upper=p99)
     
     return df
+
+def merge_club_counts(df, club_counts):
+    """
+    Merge lions club counts into the main county dataframe.
+    Counties with no clubs get a 0.
+    """
+    df = df.merge(club_counts, on="fips", how="left")
+    df["lions_clubs"] = df["lions_clubs"].fillna(0).astype(int)
+    return df
